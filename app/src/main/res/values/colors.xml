@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="wa_dark">#075E54</color>
+    <color name="wa_teal">#128C7E</color>
+    <color name="wa_green">#25D366</color>
+    <color name="wa_bg">#ECE5DD</color>
+    <color name="wa_bubble_out">#DCF8C6</color>
+    <color name="wa_text">#111B21</color>
+    <color name="wa_sub">#667781</color>
+    <color name="ic_launcher_background">#25D366</color>
+</resources>

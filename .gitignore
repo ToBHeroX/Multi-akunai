@@ -1,5 +1,8 @@
 *.apk
-*.idsig
-keystore.jks
-build/
+*.jks
+keystore.properties
+local.properties
 tools/
+app/build/
+.gradle/
+build/

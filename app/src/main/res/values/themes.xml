@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MultiakunAI" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#075E54</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#25D366</item>
+        <item name="android:statusBarColor">#075E54</item>
+        <item name="android:navigationBarColor">#075E54</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

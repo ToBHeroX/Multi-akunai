@@ -1,12 +1,40 @@
-# Multiakun AI — progres
-- [x] Mockup final (logo 1, outline minimalis, watermark @airyaazetlist)
-- [x] Toolchain lokal: JDK17 + Android platform 34 + build-tools 34 (tools/)
-- [x] Aplikasi v1.0: splash+watermark, daftar chat gaya WA, grup (semua akun balas berurutan, saling lihat riwayat), tambah akun (Claude/Gemini/ChatGPT/DeepSeek/Google/Yahoo), provider bebas OpenAI-compatible, email terdaftar + tempmail mail.tm, backup/pulih GitHub (tanpa kunci), pengaturan + ikon Meta, notifikasi Android, kirim file/gambar
-- [x] APK universal MultiakunAI-v1.0.apk (21 KB, minSdk 26/Android 8, target 34, tanpa native lib = semua arsitektur/merek)
-- [x] Uji: apksigner verify v2/v3 OK, aapt badging OK, node --check JS OK, API mail.tm hidup
-- [ ] Uji di HP Surya (itel RS4) — install & chat pertama
-Build ulang: ./build.sh (keystore.jks lokal, jangan dibagikan)
-Catatan jujur: akun AI terhubung lewat API key resmi provider (bukan login cookie Muse); daftar akun baru tetap di situs resmi provider + verifikasi email user. Email terdaftar hanya daftar alamat (belum baca inbox Gmail/Yahoo). Grup membalas berurutan, bukan serentak.
-- [x] v1.0.1 (versionCode 2): Surya bilang v1.0 gabisa dipasang. Perbaikan: tambah versionCode/versionName (sebelumnya kosong), ikon PNG semua density + adaptive icon (sebelumnya vector saja), zipalign -p, debuggable/extractNativeLibs eksplisit. Uji: apksigner v2+v3 OK, zipalign OK, aapt badging versionCode=2, unzip -t OK. APK 87.679 byte, sha256 1c2907f272550d09009e9c9f31fe6ae7ed8f0011715af4a37b696d77e2b346f1
-- [x] v2.0 NATIVE (bukan WebView): Java Android Views gaya WA — sambutan kosong, daftar chat+pencarian, tab CHAT/GRUP/EMAIL, tombol + (Grup/Akun AI/Provider bebas/Email/Tempmail), preset Claude/Gemini/ChatGPT/DeepSeek + provider bebas OpenAI-compatible, grup semua AI balas bergiliran saling lihat riwayat, tempmail mail.tm sungguhan, backup/pulih GitHub tanpa kunci, kunci terenkripsi Android Keystore, pengaturan+Meta+watermark @airyaazetlist, notifikasi, lampiran file teks. APK universal 99.904 byte, minSdk 26 Android 8+, target 34, tanpa native lib. Uji: apksigner v2+v3 OK, aapt badging versionCode 3, dex 49KB, API mail.tm hidup. sha256 c0486008cadd9926a5b03e1bef5fe47ce50050a9415c70a00482c8511d92ad24
-- [ ] Uji pasang di itel RS4 Surya (v1 WebView gagal dipasang; bila v2 masih ditolak minta screenshot error + izinkan instal aplikasi tidak dikenal / Play Protect Tetap instal)
+# Multiakun AI — progres (dibangun ulang dari awal, 2026-12-16)
+
+Surya minta progres lama dihapus dan bikin lagi dari awal. Semua APK/source
+lama (v1.0–v2.2, WebView & native tipis ~100 KB) dihapus; yang dipertahankan
+hanya mockup (spesifikasi tampilan) dan toolchain di tools/.
+
+## Workflow yang jelas
+1. Amati: mockup 20 layar + pola repo orang (WhatsApp-clone-compose
+   Apache-2.0 untuk UI WA, talkio MIT untuk mesin grup, BYOK untuk akun).
+2. Tiru: struktur aplikasi Android standar — Gradle 8.7 + AGP 8.5.2 +
+   AndroidX Material/AppCompat/RecyclerView/CardView/ConstraintLayout.
+3. Modifikasi: fitur sesuai maunya Surya (multiakun bebas, grup, email/
+   tempmail, backup GitHub, logo bubble hijau, watermark @airyaazetlist).
+4. Tes sendiri: build, perbaiki error sendiri, verifikasi APK.
+
+## Kode terstruktur
+- MainActivity.java (UI), Store.java (data), Net.java (provider/tempmail/
+  GitHub), Crypto.java (Keystore AES-GCM), App.java (notifikasi)
+
+## Hasil
+- [x] APK sungguhan: MultiakunAI-v1.0.apk — 1.815.103 byte (1,8 MB),
+      universal, minSdk 26 (Android 8+), target 34, tanpa native library
+      (semua merek/chipset: Mediatek/Snapdragon/Exynos/Unisoc)
+- [x] Build: assembleRelease SUKSES (R8 minify + shrink resources)
+- [x] Uji: apksigner v1+v2+v3 true, zipalign OK, aapt badging
+      versionCode 1 / 1.0 / label "Multiakun AI", API mail.tm hidup
+- [x] Bug yang ditemukan & diperbaiki sendiri saat build: dependensi
+      AndroidX kurang (appcompat-resources, lifecycle, annotation),
+      kelas Kotlin dobel (exclude stdlib-jdk7/8), daemon Gradle putus
+      di VM (build in-process via GRADLE_OPTS)
+- [ ] Uji pasang di itel RS4 Surya — penentu. Bila ditolak: izinkan
+      "instal aplikasi tidak dikenal" untuk WhatsApp/pengelola file,
+      Play Protect pilih "Tetap instal", kirim screenshot tulisan errornya.
+- [ ] Push source baru ke GitHub ToBHeroX/Multi-akunai (menunggu kartu
+      persetujuan Surya)
+
+Batas jujur: akun AI lewat API key resmi (bukan cookie Muse); daftar akun
+baru di situs resmi provider + verifikasi email user; inbox Gmail/Yahoo
+penuh belum (daftar alamat; tempmail sungguhan); grup bergiliran.
+Build ulang: ./build.sh
