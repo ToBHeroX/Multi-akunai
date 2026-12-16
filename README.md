@@ -15,3 +15,5 @@ Lisensi: [MIT](LICENSE)
 
 ---
 dibuat oleh @airyaazetlist
+
+Versi 2.0: aplikasi native Android (bukan WebView), kunci akses terenkripsi Android Keystore.
